@@ -23,11 +23,25 @@ mkdir -p "$ARCHI_INSTALL_DIR"
 tar -xvzf "$ARCHI_TARBALL" -C "$ARCHI_INSTALL_DIR" --strip-components=1
 
 ### ===============================
+###   CLEAN UP
+### ===============================
+
+echo "[INFO] Removing downloaded archive..."
+rm -f "$ARCHI_TARBALL"
+
+### ===============================
 ###   DOWNLOAD DESKTOP FILE
 ### ===============================
 
 echo "[INFO] Downloading GNOME desktop file..."
 wget -O "$DESKTOP_FILE" "$DESKTOP_URL"
+
+### ===============================
+###   FIX USERNAME IN DESKTOP FILE
+### ===============================
+
+echo "[INFO] Replacing <USERNAME> with '$USER'..."
+sed -i "s|<USERNAME>|${USER}|g" "$DESKTOP_FILE"
 
 ### ===============================
 ###   FIX DESKTOP FILE PERMISSIONS

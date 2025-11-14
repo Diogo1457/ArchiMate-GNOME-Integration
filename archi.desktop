@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ArchiMate
+Comment=Archi - Open Source ArchiMate Modelling Tool
+Exec=/home/$USER/.local/share/Archi/Archi
+Icon=/home/$USER/.local/share/Archi/icon.xpm
+Terminal=false
+Categories=Development;Education;Utility;
+StartupNotify=true
